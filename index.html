@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Real Estate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <div class="header">
+  <h1 class="main-heading">Real Estate Listing Website</h1>
+  <div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="listing.html">Listings</a>
+    <a href="search.html">Search</a>
+    <a href="history.html">History</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+<div id="home" class="home">
+  <h2>Find Your Dream Home</h2>
+</div>
+<h2 id="listing">Properties</h2>
+<div id="property-grid"></div>
+<h2 id="search">Search</h2>
+<input id="search-input" placeholder="Enter location">
+<button onclick="search()">Search</button>
+<h2 id="history">Search History</h2>
+<table>
+  <tr><th>S.No</th><th>Keyword</th><th>Date</th></tr>
+  <tbody id="history-tbody"></tbody>
+</table>
+<h2 id="contact">Contact</h2>
+<p>For more details contact us</p>
+<p>📞 9876543210</p>
+<script src="main.js"></script>
+</body>
+</html>

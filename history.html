@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="history-page">
+<div class="header">
+  <h1 class="main-heading">Real Estate Listing Website</h1>
+  <div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="listing.html">Listings</a>
+    <a href="search.html">Search</a>
+    <a href="history.html">History</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+<h2 style="margin-top:150px">Search History</h2>
+<table>
+  <tr><th>S.No</th><th>Keyword</th><th>Date</th></tr>
+  <tbody id="history-tbody"></tbody>
+</table>
+<script>
+    window.onload = function(){
+      const historyBody = document.getElementById('history-tbody')
+      const history = JSON.parse(localStorage.getItem('searchHistory')) || []
+      history.forEach(item =>{
+        const row= `<tr> 
+          <td>${item.serialNumber}</td>
+          <td>${item.term}</td>
+          <td>${item.time}</td>
+          </tr>`
+        historyBody.innerHTML += row
+      })
+    }
+</script>
+</body>
+</html>

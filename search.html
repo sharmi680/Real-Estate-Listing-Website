@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="search-page">
+<div class="header">
+  <h1 class="main-heading">Real Estate Listing Website</h1>
+  <div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="listing.html">Listings</a>
+    <a href="search.html">Search</a>
+    <a href="history.html">History</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+<div class="search-box">
+  <h2>Search Property</h2>
+  <input id="search-input" placeholder="Enter property name">
+  <button id="submitBtn">Search</button>
+</div>
+<script src="main.js"></script>
+</body>
+<script>
+  const btn = document.getElementById('submitBtn')
+  const searchInput = document.getElementById('search-input')
+  btn.addEventListener('click', () => {
+    const query = searchInput.value.trim().toLowerCase()
+    if (query === "") {
+      alert("Please enter a location or property name")
+      return
+    }
+    localStorage.setItem("searchQuery", query)
+    let history = JSON.parse(localStorage.getItem('searchHistory')) || []
+    history.push({
+      serialNumber: history.length + 1,
+      term: query,
+      Date: new Date().toLocaleDateString()
+    })
+    localStorage.setItem('searchHistory', JSON.stringify(history))
+    window.location.href = "listing.html"
+  })
+</script>
+</html>
